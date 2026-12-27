@@ -4,57 +4,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Berry Leviner - IT Support Specialist, Cybersecurity Graduate, and U.S. Navy Veteran.">
     <title>Berry Leviner | Professional Portfolio</title>
 
     <style>
+        :root {
+            --navy: #0f172a;
+            --secondary: #1e293b;
+            --blue: #2563eb;
+            --background: #f1f5f9;
+            --border: #e2e8f0;
+            --muted: #64748b;
+        }
+
         * {
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: Arial, sans-serif;
             margin: 0;
-            background: #f1f5f9;
-            color: #1e293b;
+            font-family: Arial, sans-serif;
+            background: var(--background);
+            color: var(--secondary);
             line-height: 1.7;
         }
 
         header {
-            background: #0f172a;
+            background: linear-gradient(135deg, #0f172a, #1e3a5f);
             color: white;
-            padding: 60px 20px;
+            padding: 75px 20px;
             text-align: center;
         }
 
         header h1 {
-            font-size: 42px;
+            font-size: 48px;
             margin: 0;
+            letter-spacing: 1px;
         }
 
         header p {
             color: #cbd5e1;
+            margin: 8px 0;
+        }
+
+        .subtitle {
+            font-size: 19px;
         }
 
         nav {
-            background: #1e293b;
-            padding: 15px;
-            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--secondary);
+            padding: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
         }
 
         nav a {
             color: white;
-            margin: 10px;
+            padding: 6px 12px;
+            border-radius: 6px;
             text-decoration: none;
-            display: inline-block;
+            font-size: 14px;
         }
 
         nav a:hover {
-            color: #60a5fa;
+            background: #334155;
+            color: #93c5fd;
         }
 
         main {
-            max-width: 1000px;
-            margin: 30px auto;
+            max-width: 1100px;
+            margin: 35px auto;
             padding: 0 20px;
         }
 
@@ -62,33 +90,112 @@
             background: white;
             padding: 30px;
             margin-bottom: 25px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px #00000010;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000008;
+            scroll-margin-top: 120px;
         }
 
         h2 {
             color: #1e3a5f;
-            border-bottom: 2px solid #e2e8f0;
-            padding-bottom: 10px;
+            font-size: 25px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 12px;
+            margin-top: 0;
         }
 
-        a {
-            color: #2563eb;
+        h3 {
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+
+        .role {
+            font-weight: bold;
+            margin: 4px 0;
+        }
+
+        .date {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .experience-item {
+            border-left: 4px solid var(--blue);
+            padding-left: 20px;
+            margin: 25px 0;
+        }
+
+        li {
+            margin-bottom: 7px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
         }
 
         .skills span {
-            display: inline-block;
-            background: #e2e8f0;
-            padding: 8px 14px;
-            margin: 5px;
+            background: #eff6ff;
+            color: #1e3a5f;
+            border: 1px solid #dbeafe;
             border-radius: 6px;
+            padding: 8px 14px;
+            font-size: 14px;
+        }
+
+        a {
+            color: var(--blue);
+        }
+
+        .button {
+            display: inline-block;
+            background: var(--blue);
+            color: white;
+            padding: 11px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin: 5px;
+        }
+
+        .button:hover {
+            background: #1d4ed8;
+        }
+
+        .pending {
+            color: var(--muted);
         }
 
         footer {
-            background: #0f172a;
-            color: white;
+            background: var(--navy);
+            color: #cbd5e1;
             text-align: center;
             padding: 25px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 45px 15px;
+            }
+
+            header h1 {
+                font-size: 34px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+
+            section {
+                padding: 20px;
+                scroll-margin-top: 180px;
+            }
+
+            nav a {
+                padding: 5px 8px;
+                font-size: 12px;
+            }
         }
     </style>
 </head>
@@ -97,8 +204,15 @@
 
 <header>
     <h1>Berry Leviner</h1>
-    <p>IT Support Specialist | Cybersecurity Graduate | U.S. Navy Veteran</p>
+
+    <p class="subtitle">
+        IT Support Specialist | Cybersecurity Graduate | U.S. Navy Veteran
+    </p>
+
     <p>Hampton Roads, Virginia</p>
+
+    <a class="button" href="#resume">View Resume</a>
+    <a class="button" href="#contact">Professional Contact</a>
 </header>
 
 <nav>
@@ -116,63 +230,92 @@
 
     <section id="about">
         <h2>About Me</h2>
+
         <p>
             I am a U.S. Navy veteran and cybersecurity graduate
-            with hands-on experience in enterprise IT support,
-            computer hardware, network security, and information
-            technology operations.
+            with professional experience in enterprise IT support,
+            technical troubleshooting, military operations,
+            leadership, and equipment management.
         </p>
+
         <p>
-            My professional goal is to continue developing my
-            technical expertise and advance my career in
-            information technology and cybersecurity.
+            I bring military discipline, technical knowledge,
+            attention to detail, and a commitment to continuous
+            professional development to the information
+            technology and cybersecurity fields.
         </p>
     </section>
 
     <section id="resume">
         <h2>Professional Resume</h2>
-        <p>Downloadable professional resume coming soon.</p>
+
+        <p class="pending">
+            Downloadable professional resume coming soon.
+        </p>
     </section>
 
     <section id="experience">
         <h2>Professional Experience</h2>
 
-        <h3>Dollar Tree - Corporate IT Support</h3>
-        <p>August 2026 - Present</p>
-        <p>Contract assignment through Beacon Hill.</p>
+        <div class="experience-item">
+            <h3>Dollar Tree Stores</h3>
 
-        <ul>
-            <li>Enterprise laptop imaging and deployment.</li>
-            <li>ServiceNow incident and request management.</li>
-            <li>Hardware troubleshooting and equipment support.</li>
-            <li>Active Directory and Microsoft SCCM support.</li>
-            <li>IT asset management and inventory tracking.</li>
-        </ul>
+            <p class="role">IT Support Specialist</p>
+            <p class="date">August 2026 – Present | Chesapeake, Virginia</p>
 
-        <h3>United States Navy</h3>
-        <p>Gas Turbine Systems Technician - Mechanical (GSM)</p>
+            <p>Contract assignment through Beacon Hill.</p>
+
+            <ul>
+                <li>Provide enterprise IT support at Dollar Tree's corporate headquarters.</li>
+                <li>Image, configure, and deploy laptops for corporate employees.</li>
+                <li>Process IT incidents and service requests using ServiceNow.</li>
+                <li>Support enterprise IT operations using Active Directory and Microsoft SCCM.</li>
+                <li>Assist with hardware troubleshooting, equipment installations, and workstation relocations.</li>
+                <li>Support IT asset management and inventory tracking.</li>
+            </ul>
+        </div>
+
+        <div class="experience-item">
+            <h3>United States Navy</h3>
+
+            <p class="role">Gas Turbine Systems Technician – Mechanical (GSM)</p>
+
+            <ul>
+                <li>Supported engineering operations and preventive maintenance aboard naval vessels.</li>
+                <li>Troubleshot mechanical equipment and engineering systems.</li>
+                <li>Supported the training and professional development of junior sailors.</li>
+                <li>Coordinated maintenance activities, equipment, and operational resources.</li>
+                <li>Maintained accountability of tools, equipment, and technical documentation.</li>
+                <li>Ensured compliance with military safety and maintenance procedures.</li>
+                <li>Applied leadership, critical thinking, and problem-solving skills in demanding operational environments.</li>
+            </ul>
+        </div>
     </section>
 
     <section id="education">
         <h2>Education</h2>
 
         <h3>ECPI University</h3>
-        <p>Bachelor of Science in Cybersecurity</p>
-        <p>Graduated: July 2026</p>
-        <p>Official degree verification link coming soon.</p>
+        <p class="role">Bachelor of Science in Cybersecurity</p>
+        <p class="date">Graduated: July 2026</p>
+
+        <p class="pending">
+            Official degree verification link coming soon.
+        </p>
     </section>
 
     <section id="certifications">
-        <h2>Certifications and Verified Credentials</h2>
-        <p>
+        <h2>Certifications & Verified Credentials</h2>
+
+        <p class="pending">
             Professional certifications, digital badges,
             and official credential verification links
-            will be available here.
+            will be added here.
         </p>
     </section>
 
     <section id="skills">
-        <h2>Technical Skills</h2>
+        <h2>IT & Cybersecurity Skills</h2>
 
         <div class="skills">
             <span>ServiceNow</span>
@@ -187,56 +330,58 @@
             <span>Network Security</span>
             <span>Incident Response</span>
             <span>Cybersecurity</span>
-        
-<section id="military-skills">
-    <h2>Military & Leadership Skills</h2>
+            <span>IT Service Management</span>
+        </div>
+    </section>
 
-    <div class="skills">
-        <span>Leadership</span>
-        <span>Personnel Management</span>
-        <span>Team Development</span>
-        <span>Training & Mentoring</span>
-        <span>Preventive Maintenance</span>
-        <span>Mechanical Troubleshooting</span>
-        <span>Risk Management</span>
-        <span>Operational Planning</span>
-        <span>Quality Assurance</span>
-        <span>Safety Compliance</span>
-        <span>Equipment Management</span>
-        <span>Technical Documentation</span>
-        <span>Resource Management</span>
-        <span>Emergency Response</span>
-        <span>Problem Solving</span>
-    </div>
-</section>
+    <section id="military-skills">
+        <h2>Military & Leadership Skills</h2>
 
-    
-<section id="military-skills">
-    <h2>Military & Leadership Skills</h2>
+        <div class="skills">
+            <span>Leadership</span>
+            <span>Personnel Management</span>
+            <span>Team Development</span>
+            <span>Training & Mentoring</span>
+            <span>Preventive Maintenance</span>
+            <span>Mechanical Troubleshooting</span>
+            <span>Risk Management</span>
+            <span>Operational Planning</span>
+            <span>Quality Assurance</span>
+            <span>Safety Compliance</span>
+            <span>Equipment Management</span>
+            <span>Technical Documentation</span>
+            <span>Resource Management</span>
+            <span>Emergency Response</span>
+        </div>
+    </section>
 
-    <div class="skills">
-        <span>Leadership</span>
-        <span>Personnel Management</span>
-        <span>Team Development</span>
-        <span>Training & Mentoring</span>
-        <span>Preventive Maintenance</span>
-        <span>Mechanical Troubleshooting</span>
-        <span>Risk Management</span>
-        <span>Operational Planning</span>
-        <span>Quality Assurance</span>
-        <span>Safety Compliance</span>
-        <span>Equipment Management</span>
-        <span>Technical Documentation</span>
-        <span>Resource Management</span>
-        <span>Emergency Response</span>
-        <span>Problem Solving</span>
-    </div>
-</section>
+    <section id="professional-skills">
+        <h2>Professional & Management Skills</h2>
 
+        <div class="skills">
+            <span>Operations Management</span>
+            <span>Customer Service</span>
+            <span>Team Coordination</span>
+            <span>Time Management</span>
+            <span>Inventory Management</span>
+            <span>Process Improvement</span>
+            <span>Conflict Resolution</span>
+            <span>Professional Communication</span>
+            <span>Attention to Detail</span>
+            <span>Task Prioritization</span>
+            <span>Decision Making</span>
+            <span>Adaptability</span>
+            <span>Accountability</span>
+            <span>Critical Thinking</span>
+            <span>Problem Solving</span>
+            <span>Organizational Skills</span>
+        </div>
+    </section>
 
     <section id="projects">
-        <h2>Cybersecurity and IT Projects</h2>
-        <p>
+        <h2>Cybersecurity & IT Projects</h2>
+
+        <p class="pending">
             Technical projects, cybersecurity labs,
             network configurations, and practical
             demonstrations will be added here.
@@ -245,18 +390,23 @@
 
     <section id="contact">
         <h2>Professional Contact</h2>
-        <p>
-            <a href="https://github.com/berryleviner">
-                GitHub Profile
-            </a>
+
+        <a class="button"
+           href="https://github.com/berryleviner"
+           target="_blank"
+           rel="noopener">
+            GitHub Profile
+        </a>
+
+        <p class="pending">
+            LinkedIn profile link coming soon.
         </p>
-        <p>LinkedIn profile link coming soon.</p>
     </section>
 
 </main>
 
 <footer>
-    <p>&copy; 2026 Berry Leviner | Professional Portfolio</p>
+    &copy; 2026 Berry Leviner | Professional Portfolio
 </footer>
 
 </body>
